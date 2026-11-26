@@ -1,0 +1,143 @@
+/* HA Glance styles. Kept in a file (not an inline <style>) because the phone app's
+   web view can block inline styles. */
+  @font-face {
+    font-family: 'Space Mono';
+    src: url('./fonts/space-mono-regular.woff2') format('woff2');
+    font-weight: 400; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Space Mono';
+    src: url('./fonts/space-mono-bold.woff2') format('woff2');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+
+  :root {
+    --bg: #0d1311;
+    --panel: #141d1a;
+    --raised: #1b2723;
+    --line: #26352f;
+    --ink: #dce9e2;
+    --dim: #7d948a;
+    --signal: #5fd8a4;
+    --signal-dim: #2f6e55;
+    --warn: #e2b455;
+    --bad: #e46f5c;
+    --mono: 'Space Mono', ui-monospace, 'Courier New', monospace;
+    --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%;
+    background: var(--bg); color: var(--ink);
+    font-family: var(--sans); font-size: 15px; line-height: 1.45;
+  }
+
+  #frame { display: flex; flex-direction: column; height: 100%; }
+
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px;
+    background: var(--panel); border-bottom: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+  header h1 {
+    margin: 0; font-family: var(--mono); font-weight: 700; font-size: 17px;
+    letter-spacing: 0.02em; color: var(--signal);
+  }
+  #status { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--dim); }
+  #dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dim); }
+  #dot.live { background: var(--signal); box-shadow: 0 0 7px var(--signal); }
+  #dot.warn { background: var(--warn); }
+  #dot.bad { background: var(--bad); }
+
+  main { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 22px; }
+
+  section h2 {
+    margin: 0 0 10px; font-size: 13px; font-weight: 600; color: var(--dim);
+    letter-spacing: 0.03em;
+  }
+
+  label { display: block; font-size: 13px; color: var(--dim); margin: 12px 0 5px; }
+  label:first-of-type { margin-top: 0; }
+  input[type=text], input[type=password], input[type=search] {
+    width: 100%; padding: 11px 12px; font: inherit; color: var(--ink);
+    background: var(--raised); border: 1px solid var(--line); border-radius: 8px;
+  }
+  select {
+    width: 100%; padding: 11px 12px; font: inherit; color: var(--ink);
+    background: var(--raised); border: 1px solid var(--line); border-radius: 8px;
+  }
+  .opt { margin-bottom: 16px; }
+  .opt label { margin-top: 0; }
+  input:focus-visible, select:focus-visible, button:focus-visible {
+    outline: 2px solid var(--signal); outline-offset: 1px;
+  }
+  .hint { font-size: 12.5px; color: var(--dim); margin: 6px 0 0; }
+  .hint code { font-family: var(--mono); font-size: 12px; color: var(--ink); }
+
+  .row { display: flex; gap: 10px; align-items: center; margin-top: 14px; }
+  button.primary {
+    padding: 11px 20px; font: inherit; font-weight: 600; cursor: pointer;
+    background: var(--signal); color: #06130d; border: 0; border-radius: 8px;
+  }
+  button.primary:active { filter: brightness(0.9); }
+  button.primary:disabled { background: var(--signal-dim); color: #9fc9b7; cursor: default; }
+  #msg { font-size: 13px; }
+  #msg.bad { color: var(--bad); }
+
+  #pickerSection[hidden] { display: none; }
+  .sub { display:flex; justify-content:space-between; align-items:baseline; margin:0 0 8px; }
+  .sub h3 { margin:0; font-size:13px; font-weight:600; color:var(--ink); }
+  .sub span { font-size:12.5px; color:var(--dim); }
+  .box { list-style:none; margin:0; padding:0; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--panel); }
+  .box > li { border-top:1px solid var(--line); }
+  .box > li:first-child { border-top:0; }
+  #pinned { margin-bottom:22px; }
+  #pinned li.pin { display:flex; align-items:center; gap:8px; padding:8px 8px 8px 12px; background:var(--raised); }
+  #pinned li.pin .name { flex:1; min-width:0; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #pinned li.pin .val { font-family:var(--mono); font-size:12.5px; color:var(--signal); white-space:nowrap; }
+  #pinned li.brk { padding:5px 12px; font-size:11.5px; color:var(--dim); background:var(--bg); border-top:1px dashed var(--line); }
+  #pinned li.none { padding:14px 12px; color:var(--dim); font-size:13.5px; background:var(--panel); }
+  .ib { width:36px; height:36px; flex-shrink:0; font:inherit; font-size:13px; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:8px; cursor:pointer; }
+  .ib:disabled { opacity:.3; cursor:default; }
+  .ib:active:not(:disabled) { background:var(--line); }
+  #search { margin-bottom:10px; }
+  #actList li.pin .name, #actResults li.pin .name { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #actList .id, #actResults .id { display:block; font-family:var(--mono); font-size:11px; color:var(--dim); overflow:hidden; text-overflow:ellipsis; }
+  #actResults[hidden] { display:none; }
+  #actResults ul { list-style:none; margin:0; padding:0; }
+  #actResults li.pin { border-top:1px solid var(--line); }
+  #actResults li.pin:first-child { border-top:0; }
+  #actResults #actNote { margin:0; padding:14px 12px; color:var(--dim); font-size:13.5px; }
+  #actList li.pin, #actResults li.pin { display:flex; align-items:center; gap:8px; padding:8px 8px 8px 12px; background:var(--raised); }
+  #actResults li.pin { background:var(--panel); }
+  #actList li.none { padding:14px 12px; color:var(--dim); font-size:13.5px; background:var(--panel); }
+  .ib.wide { width:auto; padding:0 14px; }
+  #tree details { border-top:1px solid var(--line); }
+  #tree details:first-child { border-top:0; }
+  #tree summary { display:flex; align-items:center; gap:10px; padding:12px; cursor:pointer; font-size:14px; font-weight:600; list-style:none; background:var(--panel); }
+  #tree summary::-webkit-details-marker { display:none; }
+  #tree summary::before { content:'\25B8'; color:var(--dim); width:10px; transition:transform .12s; }
+  #tree details[open] > summary::before { transform:rotate(90deg); }
+  #tree summary .t { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #tree summary .n { font-weight:400; font-size:12px; color:var(--dim); }
+  #tree summary .on { font-weight:400; font-size:11.5px; color:#06130d; background:var(--signal); border-radius:10px; padding:1px 7px; }
+  #tree .dev { margin:0; padding:7px 12px 4px 32px; font-size:11.5px; color:var(--dim); background:var(--bg); }
+  #tree ul { list-style:none; margin:0; padding:0; }
+  #tree li.e label { display:flex; align-items:center; gap:12px; margin:0; padding:10px 12px 10px 32px; color:var(--ink); font-size:14px; cursor:pointer; background:var(--panel); border-top:1px solid var(--line); }
+  #tree li.e.on label { background:var(--raised); }
+  #tree input { accent-color:var(--signal); width:18px; height:18px; flex-shrink:0; }
+  #tree .name { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #tree .id { display:block; font-family:var(--mono); font-size:11px; color:var(--dim); overflow:hidden; text-overflow:ellipsis; }
+  #tree .val { font-family:var(--mono); font-size:13px; color:var(--signal); white-space:nowrap; }
+  #treeNote { padding:14px 12px; color:var(--dim); font-size:13.5px; background:var(--panel); }
+  #grpHint { margin:8px 0 0; }
+
+  #diagBox { font-size:12px; color:var(--dim); margin-top:8px; }
+  #diagBox summary { cursor:pointer; padding:6px 0; }
+  #diagLog { white-space:pre-wrap; word-break:break-word; font-family:var(--mono); font-size:11px; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px; margin:6px 0 0; max-height:260px; overflow:auto; }
+  footer { font-size: 12px; color: var(--dim); padding-bottom: 4px; }
+
+  .sub.spaced { margin-top:22px; }
+  #actSearch { margin-top:10px; }

@@ -1,0 +1,4 @@
+# MemoMind's SDK file: copy it from your own Plugin Studio folder.
+plugin/vendor/
+.DS_Store
+*.zip

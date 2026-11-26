@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!--
+  No Content-Security-Policy meta tag for now. With it, the phone app rendered
+  the page unstyled and nothing reached the glasses (it worked in Studio).
+  The policy intended for the store, once the host's CSP handling is understood:
+
+    default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';
+    img-src 'self' data:; font-src 'self';
+    connect-src 'self' https://*.ui.nabu.casa wss://*.ui.nabu.casa;
+    object-src 'none'; base-uri 'none';
+
+  (Nabu Casa gives every user a different subdomain, hence the wildcard;
+  custom domains would need a store-review decision.)
+-->
+<title>HA Glance</title>
+<link rel="stylesheet" href="./assets/app.css" />
+
+</head>
+<body>
+  <div id="frame">
+    <header>
+      <h1>HA Glance</h1>
+      <div id="status"><span id="dot"></span><span id="statusText">not connected</span></div>
+    </header>
+
+    <main>
+      <section>
+        <h2>Home Assistant</h2>
+        <form id="connectForm" autocomplete="off">
+          <label for="url">Address</label>
+          <input id="url" type="text" inputmode="url" autocapitalize="off" spellcheck="false"
+                 placeholder="xxxxxxxx.ui.nabu.casa" />
+          <p class="hint">Your Nabu Casa remote address. Paste the full link or just the host.</p>
+
+          <label for="token">Long-lived access token</label>
+          <input id="token" type="password" autocapitalize="off" spellcheck="false" />
+          <p class="hint">In Home Assistant: your profile &rarr; <code>Security</code> &rarr; Long-lived access tokens &rarr; Create token.</p>
+
+          <div class="row">
+            <button class="primary" id="connectBtn" type="submit">Connect</button>
+            <span id="msg" role="status"></span>
+          </div>
+        </form>
+      </section>
+
+      <section id="pickerSection" hidden>
+        <h2>Show on glasses</h2>
+        <div class="opt">
+          <label for="rotate">Auto-rotate pages</label>
+          <select id="rotate">
+            <option value="0">Off</option>
+            <option value="5">Every 5 seconds</option>
+            <option value="8">Every 8 seconds</option>
+            <option value="15">Every 15 seconds</option>
+            <option value="30">Every 30 seconds</option>
+          </select>
+          <p class="hint">Only matters with more than six sensors. The glasses button still flips by hand.</p>
+        </div>
+        <div class="sub"><h3>On your glasses</h3><span id="pinInfo"></span></div>
+        <ol id="pinned" class="box"></ol>
+
+        <div class="sub"><h3>Add sensors</h3><span id="treeInfo"></span></div>
+        <input id="search" type="search" placeholder="Search all entities" autocapitalize="off" spellcheck="false" />
+        <div id="tree" class="box"></div>
+        <p class="hint" id="grpHint"></p>
+
+        <div class="sub spaced"><h3>Quick actions</h3><span id="actInfo"></span></div>
+        <ol id="actList" class="box"></ol>
+        <input id="actSearch" type="search" placeholder="Search lights, switches, scripts, scenes" autocapitalize="off" spellcheck="false" />
+        <div id="actResults" class="box" hidden></div>
+        <p class="hint">On the glasses: double-click opens this menu, single-click moves, double-click runs the highlighted row. It closes itself after a few seconds. Locks, garage doors and alarms can't be added.</p>
+      </section>
+      <footer>
+      A long-lived token gives full access to your Home Assistant. It is saved in this
+      plugin's storage on your phone and only ever sent to the address above. Consider
+      making a separate Home Assistant user just for this.
+    </footer>
+    <details id="diagBox"><summary>Diagnostics</summary><pre id="diagLog">(nothing yet)</pre></details>
+    </main>
+
+
+  </div>
+
+  <script src="./assets/diag.js"></script>
+  <script type="module" src="./assets/main.js"></script>
+</body>
+</html>
