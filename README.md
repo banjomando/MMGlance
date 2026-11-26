@@ -6,6 +6,12 @@ glasses HUD, with a few one-tap quick actions on the glasses button.
 > Unofficial. Not affiliated with or endorsed by Home Assistant, Nabu Casa,
 > or MemoMind. "HA Glance" is a working title.
 
+![Phone picker and the glasses card showing live sensors](docs/screenshots/sensors.png)
+
+![Quick-actions menu on the glasses](docs/screenshots/quick-actions.png)
+
+*Screenshots from MemoMind Plugin Studio's simulator.*
+
 ## What you need
 
 - MemoMind One glasses, the MemoMind phone app, and **developer/sideloading
@@ -99,6 +105,15 @@ inline policies. Restore it before submitting to a store.
 
 ## License
 
-GPL-3.0 (see `LICENSE`). Space Mono fonts are included under their own
-license in `plugin/assets/fonts/`. MemoMind's SDK file is not included and is
-covered by MemoMind's own terms.
+[PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0)
+(see `LICENSE`). You can use, copy and modify it for any noncommercial
+purpose, including personal use and use by charities, schools and public
+bodies. Commercial use, including selling it, is not permitted. If you want
+to use it commercially, ask first.
+
+This is source-available, not an OSI "open source" license. Versions published
+before this license change were released under GPL-3.0.
+
+Space Mono fonts are included under their own license in
+`plugin/assets/fonts/`. MemoMind's SDK file is not included and is covered by
+MemoMind's own terms.
