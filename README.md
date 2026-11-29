@@ -97,12 +97,6 @@ seconds by default when you pick more than six sensors.
   a normal install.
 - The glasses card is 528x308, not full-bleed.
 
-## For maintainers
-
-The Content-Security-Policy is kept as a comment in `plugin/index.html`
-rather than a live meta tag, because the phone host ignores or conflicts with
-inline policies. Restore it before submitting to a store.
-
 ## License
 
 [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0)
